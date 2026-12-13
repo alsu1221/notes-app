@@ -34,7 +34,7 @@ push в main → test → build (артефакт `dist/app.tar.gz` сохран
 - Health check: `/health`, `HEALTHCHECK` в Dockerfile, панель `up{job="app"}`
 - Посещения в час: `app_visits_total` (`increase(...[1h])`), `app_visits_current_hour`, таблица по часам на /status
 
-Из-за отсутствия внешнего сервера живой ссылки на приложение и метрики нет — прикладываю скриншоты работы.
+Прикладываю скриншоты работы.
 
 Интерфейс приложения: заметки создаются и редактируются.
 
@@ -65,4 +65,5 @@ Grafana: дашборд с метриками здоровья и посещен
 
 GitHub Actions: вкладка Actions с зелёными шагами проверки и сборки образа.
 
-<img width="1280" height="541" alt="5" src="https://github.com/user-attachments/assets/3cfecd3c-4406-4553-9747-0b8d048e9757" />
+<img width="1423" height="287" alt="image" src="https://github.com/user-attachments/assets/79614698-1a08-4a96-a80c-5da0ecc3bf71" />
+
