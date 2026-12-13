@@ -54,3 +54,28 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.image }}
+
+# 4. Деплой на сервер по SSH
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH ключ
+        run: |
+          install -m 600 /dev/null key
+          echo "${{ secrets.SSH_KEY }}" > key
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || true
+      - name: Копируем compose/мониторинг/скрипты
+        run: |
+          SSH="ssh -i key -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          $SSH "mkdir -p ~/notes-app"
+          scp -i key -o StrictHostKeyChecking=no -r docker-compose.yml monitoring scripts \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:~/notes-app/
+      - name: Запускаем деплой
+        run: |
+          ssh -i key -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "
+            cd ~/notes-app &&
+            echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u '${{ github.actor }}' --password-stdin &&
+            APP_IMAGE='${{ needs.image.outputs.image }}' ./scripts/deploy.sh"
+
